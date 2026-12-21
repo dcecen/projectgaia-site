@@ -280,7 +280,7 @@ footer p{margin:0 0 8px;line-height:1.55}
     </div>
     <div>
       <h3>Credits</h3>
-      <p>Earth imagery, clouds and relief: NASA Blue Marble and Black Marble (public domain), prepared by the three-globe project. Detailed relief: Natural Earth and NOAA ETOPO1 (public domain). Rivers: Natural Earth (public domain). Cities: GeoNames (CC BY 4.0). Airports: OurAirports (public domain). The air routes and shipping lanes drawn on the planet are examples, not live traffic.</p><p>Layer illustrations: generated with AI (ChatGPT); they illustrate each layer and are not data.</p><p>3D: three.js (MIT licence). Typefaces: Inter and Inter Tight (SIL Open Font License).</p>
+      <p>Earth imagery, clouds and relief: NASA Blue Marble and Black Marble (public domain), prepared by the three-globe project. Detailed relief: Natural Earth and NOAA ETOPO1 (public domain). Rivers: Natural Earth (public domain). Cities: GeoNames (CC BY 4.0). Airports: OurAirports (public domain). The air routes and shipping lanes drawn on the planet are examples, not live traffic. The atmosphere is computed from the way air scatters sunlight, and drawn 1.7 times thicker than it is so that it can be seen.</p><p>Layer illustrations: generated with AI (ChatGPT); they illustrate each layer and are not data.</p><p>3D: three.js (MIT licence). Typefaces: Inter and Inter Tight (SIL Open Font License).</p>
     </div>
     <div>
       <h3>Legal notice</h3>
@@ -336,16 +336,17 @@ footer p{margin:0 0 8px;line-height:1.55}
     const camera = new THREE.PerspectiveCamera(22, 1, 0.1, 200);
     camera.position.set(0, 0, 6);
 
-    // Le soleil est juste derrière le bord de la Terre, un peu à gauche du centre
-    const sunDir = new THREE.Vector3(-0.14, 0.3, -1).normalize();
+    // La direction du soleil est calculée dans placeSun() : la lumière vient exactement de l'endroit où on le voit
+    const sunDir = new THREE.Vector3(0, 0, -1);
     const loader = new THREE.TextureLoader();
     const aniso = renderer.capabilities.getMaxAnisotropy();
-    const tex = f => { const t = loader.load('assets/' + f); t.anisotropy = aniso; return t; };
+    const tex = f => { const t = loader.load('assets/' + f); t.anisotropy = aniso; t.wrapS = THREE.RepeatWrapping; return t; };
     // Phones get 2048-pixel textures: same image, a quarter of the weight
     const sz = Math.min(screen.width, screen.height) >= 700 && innerWidth >= 760 ? '' : '-2k';
     const U = {
       dayMap: { value: tex('earth-day' + sz + '.jpg') }, nightMap: { value: tex('earth-night.jpg') },
       waterMap: { value: tex('earth-water.jpg') }, bumpMap: { value: tex('earth-bump.jpg') },
+      cloudMap: { value: tex('earth-clouds' + sz + '.jpg') }, cloudOff: { value: 0 },
       sunDir: { value: sunDir }, pole: { value: new THREE.Vector3(0, 1, 0) }, rise: { value: reduce ? 1 : 0 }, time: { value: 0 }, layer: { value: new THREE.Vector4(0, 0, 0, 0) }, veg: { value: 0 }, reliefMap: { value: null }, hasRelief: { value: 0 }
     };
 
@@ -355,9 +356,9 @@ footer p{margin:0 0 8px;line-height:1.55}
       extensions: { derivatives: true },
       vertexShader: `varying vec2 vUv; varying vec3 vN; varying vec3 vP;
         void main(){ vUv = uv; vN = normalize(mat3(modelMatrix) * normal); vec4 wp = modelMatrix * vec4(position,1.0); vP = wp.xyz; gl_Position = projectionMatrix * viewMatrix * wp; }`,
-      fragmentShader: `uniform sampler2D dayMap, nightMap, waterMap, bumpMap, reliefMap; uniform vec3 sunDir, pole; uniform float rise, time, veg, hasRelief; uniform vec4 layer;
+      fragmentShader: `uniform sampler2D dayMap, nightMap, waterMap, bumpMap, reliefMap, cloudMap; uniform vec3 sunDir, pole; uniform float rise, time, veg, hasRelief, cloudOff; uniform vec4 layer;
         varying vec2 vUv; varying vec3 vN; varying vec3 vP;
-        float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+        float hash(vec2 p){ vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
         float vnoise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
           return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y); }
         float wsoft(vec2 uv, vec2 d){ return 0.25 * (texture2D(waterMap, uv + d).r + texture2D(waterMap, uv - d).r + texture2D(waterMap, uv + vec2(d.x, -d.y)).r + texture2D(waterMap, uv + vec2(-d.x, d.y)).r); }
@@ -370,32 +371,47 @@ footer p{margin:0 0 8px;line-height:1.55}
           float hy = texture2D(bumpMap, vUv + vec2(0.0,tx.y)).r - texture2D(bumpMap, vUv - vec2(0.0,tx.y)).r;
           vec3 N = normalize(N0 - 3.0 * (hx * E + hy * Nn));
           float d0 = dot(N0, sunDir);
-          float lit = smoothstep(-0.03, 0.14, d0);
+          float mu = dot(N0, V);
+          float lit = smoothstep(-0.02, 0.10, d0);
           vec3 day = pow(texture2D(dayMap, vUv).rgb, vec3(1.1)) * 1.1;
           float water = smoothstep(0.3, 0.7, texture2D(waterMap, vUv).r);
-          // Sol éclairé : lumière rasante dorée près du terminateur, océans un peu plus profonds
-          vec3 sunCol = mix(vec3(1.0, 0.86, 0.7), vec3(1.0, 0.98, 0.95), smoothstep(0.0, 0.2, d0));
-          vec3 dayCol = day * sunCol * (0.03 + 1.5 * max(dot(N, sunDir), 0.0));
-          dayCol = mix(dayCol, dayCol * vec3(0.75, 0.88, 1.08), water * 0.6);
-          // Reflet du soleil sur la mer : vagues fines, Fresnel, un lobe très net et un halo plus large
-          vec2 wq = vUv * vec2(6144.0, 3072.0);
-          vec3 Nw = normalize(N0 + 0.03 * ((vnoise(wq + time * 0.35) - 0.5) * E + (vnoise(wq * 1.37 + 17.0 - time * 0.25) - 0.5) * Nn));
-          vec3 H = normalize(sunDir + V);
-          float ndh = max(dot(Nw, H), 0.0);
-          float F = 0.02 + 0.98 * pow(1.0 - max(dot(V, H), 0.0), 5.0);
-          float glint = (pow(ndh, 1400.0) * 3.0 + pow(ndh, 220.0) * 0.8 + pow(ndh, 28.0) * 0.22) * F;
-          dayCol += vec3(1.0, 0.93, 0.82) * glint * water * lit * 1.8;
+          // Nuages : la carte réelle, affinée de près, avec un relief qui accroche la lumière et une ombre portée au sol
+          vec2 cuv = vUv + vec2(cloudOff, 0.0);
+          float px = max(length(dFdx(vUv) * vec2(2.0, 1.0)), length(dFdy(vUv) * vec2(2.0, 1.0)));
+          float c0 = texture2D(cloudMap, cuv).r;
+          float fineFade = 1.0 - smoothstep(0.00012, 0.0006, px);
+          float cn = vnoise(cuv * vec2(5200.0, 2600.0)) * 0.6 + vnoise(cuv * vec2(12400.0, 6200.0)) * 0.4;
+          float cloud = smoothstep(0.10, 0.92, c0 + (cn - 0.5) * 0.30 * fineFade * smoothstep(0.05, 0.4, c0) * (1.0 - c0 * 0.6));
+          cloud = mix(cloud, smoothstep(0.03, 0.62, c0 + (cn - 0.5) * 0.16 * fineFade * smoothstep(0.05, 0.4, c0)), layer.w);
+          vec2 ct = vec2(1.0/2048.0, 1.0/1024.0);
+          float gx = texture2D(cloudMap, cuv + vec2(ct.x, 0.0)).r - texture2D(cloudMap, cuv - vec2(ct.x, 0.0)).r;
+          float gy = texture2D(cloudMap, cuv + vec2(0.0, ct.y)).r - texture2D(cloudMap, cuv - vec2(0.0, ct.y)).r;
+          vec3 Nc = normalize(N0 - 0.35 * (gx * E + gy * Nn));
+          vec2 sd = vec2(dot(sunDir, E), dot(sunDir, Nn));
+          float shade = 1.0 - 0.55 * smoothstep(0.15, 0.9, texture2D(cloudMap, cuv + sd * vec2(0.0011, 0.0022)).r);
+          // La lumière du matin traverse beaucoup d'air : plus douce et un peu plus chaude au ras du sol
+          vec3 sunCol = mix(vec3(1.0, 0.84, 0.70), vec3(1.0, 0.98, 0.95), smoothstep(0.0, 0.16, d0));
+          float air = smoothstep(-0.01, 0.12, d0);
+          vec3 skyLight = vec3(0.13, 0.25, 0.48) * smoothstep(-0.10, 0.12, d0);
+          vec3 land = day * (sunCol * 1.9 * max(dot(N, sunDir), 0.0) * air * shade + skyLight * 0.55);
+          vec3 seaBody = mix(day, vec3(0.012, 0.045, 0.10), 0.65) * (sunCol * 1.2 * max(d0, 0.0) * air * shade + skyLight * 0.7);
+          // Reflet du soleil sur une mer agitée : des millions de vagues, donc une traînée lisse et étirée, jamais des grains
+          float wind = vnoise(vUv * vec2(150.0, 75.0) + time * 0.01) * 0.6 + vnoise(vUv * vec2(520.0, 260.0)) * 0.4;
+          float m2 = mix(0.007, 0.026, wind);
+          vec3 Hv = normalize(sunDir + V); float nh = max(dot(N0, Hv), 1e-3), nh2 = nh * nh;
+          float slope = exp(-(1.0 - nh2) / (nh2 * m2)) / (3.14159 * m2 * nh2 * nh2);
+          float F = 0.02 + 0.98 * pow(1.0 - max(dot(V, Hv), 0.0), 5.0);
+          float glint = slope * F * smoothstep(0.0, 0.10, d0) / (4.0 * max(mu, 0.10));
+          vec3 skyRefl = vec3(0.20, 0.36, 0.62) * (0.02 + 0.98 * pow(1.0 - max(mu, 0.0), 5.0)) * smoothstep(-0.06, 0.14, d0) * 0.55;
+          vec3 seaLit = seaBody + skyRefl + vec3(1.0, 0.94, 0.84) * (0.78 * glint / (glint + 6.0)) * shade;
+          vec3 dayCol = mix(land, seaLit, water);
           // Nuit : lumières des villes, rendues en grappes fines plutôt qu'en taches floues
           vec3 nl = texture2D(nightMap, vUv).rgb; float lum = max(max(nl.r, nl.g), nl.b);
           float base = clamp((lum - 0.28) / 0.62, 0.0, 1.0);
-          float fine = vnoise(vUv * vec2(16384.0, 8192.0)) * 0.6 + vnoise(vUv * vec2(5120.0, 2560.0)) * 0.4;
-          float city = pow(base, 1.25) * (0.3 + 1.5 * smoothstep(0.4, 0.85, fine)) * (1.0 + 0.6 * layer.z);
-          vec3 nightCol = vec3(1.0, 0.74, 0.42) * city * 2.0 + vec3(1.0, 0.6, 0.25) * base * 0.35 * layer.z + day * vec3(0.02, 0.028, 0.048);
-          vec3 col = mix(nightCol, dayCol * rise, lit * (1.0 - 0.92 * layer.z));
-          col += vec3(1.0, 0.55, 0.3) * exp(-pow(d0 / 0.025, 2.0)) * 0.05 * rise;
-          float fr = pow(1.0 - max(dot(N0, V), 0.0), 7.0);
-          col += vec3(0.72, 0.84, 1.0) * fr * smoothstep(-0.15, 0.2, d0) * 0.75 * rise;
-          col += vec3(0.3, 0.55, 1.0) * fr * 0.3 * (1.0 - smoothstep(-0.1, 0.25, d0));
+          float fine = vnoise(vUv * vec2(5120.0, 2560.0)) * 0.55 + vnoise(vUv * vec2(2300.0, 1150.0)) * 0.45;
+          float city = pow(base, 1.6) * (0.25 + 0.95 * smoothstep(0.3, 0.8, fine));
+          vec3 nightCol = vec3(1.0, 0.70, 0.38) * city * (0.62 + 0.9 * layer.z) + vec3(1.0, 0.6, 0.25) * base * 0.25 * layer.z + day * vec3(0.030, 0.040, 0.066);
+          vec3 col = nightCol * (1.0 - lit * (1.0 - 0.92 * layer.z)) + dayCol * (1.0 - 0.92 * layer.z);
           // Calques choisis par le visiteur : le relief ombré en or, les côtes tracées, les océans révélés
           vec3 Lr = normalize(vec3(-0.5, 0.75, 0.45));
           vec3 Nr = normalize(N0 - 10.0 * (hx * E + hy * Nn));
@@ -434,6 +450,13 @@ footer p{margin:0 0 8px;line-height:1.55}
           vec3 vegMap = mix(vec3(0.09, 0.1, 0.12), vegCol, green) * sh;
           vegMap = mix(vegMap, vec3(0.006, 0.016, 0.04), water);
           col = mix(col, vegMap, veg);
+          // Les nuages passent par-dessus tout ; ils s'effacent quand on regarde un calque posé au sol
+          float cl = max(dot(Nc, sunDir), 0.0), thick = smoothstep(0.2, 1.0, c0);
+          vec3 cloudLit = sunCol * (0.10 * air + 2.1 * cl * air) * (0.72 + 0.28 * thick) + skyLight * 0.6;
+          cloudLit *= 1.0 - 0.92 * layer.z;
+          vec3 cloudNight = mix(vec3(0.010, 0.013, 0.021), vec3(0.62, 0.67, 0.76) * (0.40 + 0.60 * thick) * (1.0 + 4.0 * dot(Nc - N0, normalize(vec3(-0.5, 0.75, 0.45)))), layer.w);
+          float ca = cloud * mix(0.86, 0.97, layer.w) * (1.0 - 0.9 * layer.x) * (1.0 - 0.75 * max(layer.y, veg));
+          col = mix(col, cloudLit + cloudNight, ca);
           gl_FragColor = vec4(soft(col), 1.0);
         }`
     });
@@ -445,41 +468,71 @@ footer p{margin:0 0 8px;line-height:1.55}
     earth.rotation.y = Number(P.get('lon') || -1.8);  // starts over Europe; the slow spin then drifts west, as the real Earth turns
     spin.add(earth);
 
-    // Les nuages, une couche à part qui attrape la première lumière
-    const clouds = new THREE.Mesh(new THREE.SphereGeometry(1.006, SEG[0], SEG[1]), new THREE.ShaderMaterial({
-      uniforms: { cloudMap: { value: tex('earth-clouds' + sz + '.jpg') }, sunDir: U.sunDir, rise: U.rise, layer: U.layer },
-      vertexShader: `varying vec2 vUv; varying vec3 vN; void main(){ vUv = uv; vN = normalize(mat3(modelMatrix) * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
-      fragmentShader: `uniform sampler2D cloudMap; uniform vec3 sunDir; uniform float rise; uniform vec4 layer; varying vec2 vUv; varying vec3 vN;
-        void main(){ float c = texture2D(cloudMap, vUv).r; float d = dot(normalize(vN), sunDir);
-          vec3 lit = mix(vec3(1.0, 0.85, 0.72), vec3(1.0, 0.98, 0.96), smoothstep(0.02, 0.2, d)) * (0.2 + 1.2 * max(d, 0.0));
-          vec3 night = mix(vec3(0.012, 0.014, 0.02), vec3(0.42, 0.38, 0.32), layer.w);
-          vec3 col = mix(night, lit * rise, smoothstep(-0.06, 0.14, d));
-          gl_FragColor = vec4(col, c * (0.9 + 0.1 * layer.w) * (1.0 - 0.85 * layer.x)); }`,
-      transparent: true, depthWrite: false
-    }));
-    earth.add(clouds);
-
-    // L'atmosphère : un liseré fin tout le long du bord, très lumineux du côté du soleil
-    const atmo = new THREE.Mesh(new THREE.SphereGeometry(1.028, 256, 128), new THREE.ShaderMaterial({
-      uniforms: { sunDir: U.sunDir, rise: U.rise, sunPos: { value: new THREE.Vector3() }, sunR: { value: 1 } },
-      vertexShader: `varying vec3 vNW; varying vec3 vP;
-        void main(){ vNW = normalize(mat3(modelMatrix) * normal); vec4 wp = modelMatrix * vec4(position,1.0); vP = wp.xyz; gl_Position = projectionMatrix * viewMatrix * wp; }`,
-      fragmentShader: `uniform vec3 sunDir, sunPos; uniform float rise, sunR; varying vec3 vNW; varying vec3 vP;
+    // L'atmosphère, calculée : la lumière du soleil diffusée par l'air (Rayleigh), les poussières (Mie) et filtrée par l'ozone.
+    // Son épaisseur est agrandie AIR_SCALE fois pour rester visible à cette distance ; les couleurs, elles, viennent du calcul.
+    const AIR_SCALE = 1.7, TOP = 1 + 0.0126 * AIR_SCALE;
+    const atmo = new THREE.Mesh(new THREE.SphereGeometry(TOP * 1.0005, 256, 128), new THREE.ShaderMaterial({
+      uniforms: { sunDir: U.sunDir, eye: { value: new THREE.Vector3() }, center: { value: new THREE.Vector3() }, radius: { value: 1 }, dim: { value: 0 } },
+      extensions: { derivatives: true },
+      vertexShader: `varying vec3 vP; void main(){ vec4 wp = modelMatrix * vec4(position,1.0); vP = wp.xyz; gl_Position = projectionMatrix * viewMatrix * wp; }`,
+      fragmentShader: `uniform vec3 sunDir, eye, center; uniform float radius, dim; varying vec3 vP;
+        const float HR = ${(0.001256 * AIR_SCALE).toFixed(7)}, HM = ${(0.00022 * AIR_SCALE).toFixed(7)}, HO = ${(0.0039 * AIR_SCALE).toFixed(7)}, TOP = ${TOP.toFixed(6)};
+        const vec3 TR = vec3(0.0464, 0.1085, 0.2650), TO = vec3(0.0098, 0.0282, 0.0013); const float TM = 0.0055;
+        // Épaisseur d'air traversée vers le soleil (approximation de Chapman)
+        float chap(float X, float h, float c){
+          float k = 1.2533 * sqrt(X + h);
+          if (c >= 0.0) return k / ((k - 1.0) * c + 1.0) * exp(-h);
+          float x0 = sqrt(max(1.0 - c * c, 0.0)) * (X + h);
+          return 2.0 * 1.2533 * sqrt(x0) * exp(min(X - x0, 30.0)) - k / ((k - 1.0) * -c + 1.0) * exp(-h);
+        }
+        vec3 toSun(vec3 p, float r){
+          float c = dot(p, sunDir) / r, h = r - 1.0;
+          float so = r * sqrt(max(1.0 - c * c, 0.0)) / (1.0 + HO);
+          float oz = (c < 0.0 ? 2.0 : 1.0) / sqrt(max(1.0 - so * so, 0.004));
+          return exp(-(TR * chap(1.0 / HR, h / HR, c) + 1.1 * TM * chap(1.0 / HM, h / HM, c) + TO * oz));
+        }
         void main(){
-          vec3 V = normalize(cameraPosition - vP);
-          float t = clamp(-dot(vNW, V) / 0.24, 0.0, 1.0);
-          float side = smoothstep(-0.4, 0.6, dot(vNW, sunDir));
-          float fwd = pow(max(dot(-V, sunDir), 0.0), 6.0);
-          float a = pow(t, 2.2) * (0.2 + side * (0.45 + 2.4 * fwd) * rise);
-          vec3 c = mix(vec3(1.0, 0.88, 0.7), vec3(1.0, 0.98, 0.94), clamp(fwd * 1.5, 0.0, 1.0));
-          c = mix(vec3(0.36, 0.62, 1.0), c, smoothstep(0.35, 0.8, dot(vNW, sunDir)));
-          // Autour du soleil, le liseré bleu s'efface et devient la lumière du soleil, au lieu de passer devant lui
-          float near = exp(-pow(length(vP.xy - sunPos.xy) / (0.16 * sunR), 2.0));
-          c = mix(c, vec3(1.0, 0.95, 0.86), near);
-          a *= 1.0 - 0.75 * exp(-pow(length(vP.xy - sunPos.xy) / (0.05 * sunR), 2.0));
+          vec3 o = (eye - center) / radius, d = normalize(vP - eye);
+          float tc = -dot(o, d); vec3 pc = o + d * tc; float b = length(pc);
+          float w = max(fwidth(b), 1e-5);
+          float open = smoothstep(-w, w, b - 1.0);                       // 1 : le rayon passe au-dessus du sol
+          if (b < 0.995 && dot(o + d * (tc - sqrt(1.0 - b * b)), sunDir) < -0.21) { gl_FragColor = vec4(0.0); return; }
+          float te = sqrt(max(TOP * TOP - b * b, 0.0));
+          float tg = b < 1.0 ? sqrt(1.0 - b * b) : 0.0;
+          float L = te - tg;
+          vec3 sumR = vec3(0.0), sumM = vec3(0.0); vec3 od = vec3(0.0);
+          const int N = ${sz ? 10 : 14};
+          // De l'œil vers le sol (ou vers le point le plus bas du rayon), puis de l'autre côté si rien ne l'arrête
+          for (int i = 0; i < N; i++) {
+            float s1 = 1.0 - float(i) / float(N), s0 = 1.0 - float(i + 1) / float(N), sm = 0.5 * (s0 + s1);
+            float t = tc - tg - L * sm * sm, ds = L * (s1 * s1 - s0 * s0);
+            vec3 p = o + d * t; float r = max(length(p), 1.0);
+            vec2 rho = exp(-(r - 1.0) / vec2(HR, HM)) * ds / vec2(HR, HM);
+            od += 0.5 * (TR * rho.x + 1.1 * TM * rho.y);
+            vec3 T = exp(-od) * toSun(p, r); sumR += rho.x * T; sumM += rho.y * T;
+            od += 0.5 * (TR * rho.x + 1.1 * TM * rho.y);
+          }
+          if (open > 0.0) for (int i = 0; i < N; i++) {
+            float s0 = float(i) / float(N), s1 = float(i + 1) / float(N), sm = 0.5 * (s0 + s1);
+            float t = tc + te * sm * sm, ds = te * (s1 * s1 - s0 * s0) * open;
+            vec3 p = o + d * t; float r = max(length(p), 1.0);
+            vec2 rho = exp(-(r - 1.0) / vec2(HR, HM)) * ds / vec2(HR, HM);
+            od += 0.5 * (TR * rho.x + 1.1 * TM * rho.y);
+            vec3 T = exp(-od) * toSun(p, r); sumR += rho.x * T; sumM += rho.y * T;
+            od += 0.5 * (TR * rho.x + 1.1 * TM * rho.y);
+          }
+          float m = dot(d, sunDir), g = 0.80;
+          float pR = 0.0597 * (1.0 + m * m), pM = 0.1194 * (1.0 - g * g) * (1.0 + m * m) / ((2.0 + g * g) * pow(max(1.0 + g * g - 2.0 * g * m, 1e-4), 1.5));
+          vec3 I = 17.0 * (sumR * TR * pR + sumM * TM * pM);
+          // Le rouge du ras du sol est contenu : l'œil retient un lever de soleil blanc doré, pas une planète rouge
+          I.g = max(I.g, 0.52 * I.r + 0.40 * I.b);
+          I.r = min(I.r, I.g * 1.10); I.b = max(I.b, I.g * 0.86);
+          vec3 c = 1.0 - exp(-I * (1.0 - 0.7 * dim));
+          float a = (1.0 - dot(exp(-od), vec3(0.3333))) * smoothstep(-0.12, 0.08, dot(pc / b, sunDir)) * (1.0 - dim);
           gl_FragColor = vec4(c, clamp(a, 0.0, 1.0));
         }`,
-      side: THREE.BackSide, transparent: true, depthWrite: false
+      side: THREE.BackSide, transparent: true, depthWrite: false, depthTest: false,
+      blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor
     }));
     earthGroup.add(atmo); atmo.renderOrder = 1;
 
@@ -512,11 +565,21 @@ footer p{margin:0 0 8px;line-height:1.55}
     // Le soleil est dessiné après l'atmosphère : rien ne passe devant lui
     [halo, disc, core, rays].forEach(o => { o.renderOrder = 2; });
 
-    // Quelques étoiles, discrètes
-    const sp = new Float32Array(900 * 3);
-    for (let i = 0; i < 900; i++) { const v = new THREE.Vector3(Math.random() * 2 - 1, Math.random() * 1.4 - 0.2, -1).normalize().multiplyScalar(60); sp.set([v.x, v.y, v.z], i * 3); }
+    // Quelques étoiles, discrètes : rondes, beaucoup de faibles, très peu de brillantes, teintes à peine différentes
+    const NS = 1100, sp = new Float32Array(NS * 3), ss = new Float32Array(NS), sc = new Float32Array(NS * 3);
+    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < NS; i++) {
+      const v = new THREE.Vector3((rnd() * 2 - 1) * 0.62, rnd() * 0.5 - 0.15, -1).normalize().multiplyScalar(60); sp.set([v.x, v.y, v.z], i * 3);
+      const m = Math.pow(rnd(), 7), q = rnd(); ss[i] = 1.1 + 1.5 * m; const l = 0.16 + 0.84 * m;
+      sc.set([l * (0.86 + 0.14 * q), l * 0.94, l * (1 - 0.12 * q)], i * 3);
+    }
     const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(sp, 3));
-    const stars = new THREE.Points(sg, new THREE.PointsMaterial({ color: 0xffffff, size: 0.09, transparent: true, opacity: 0.4, depthWrite: false }));
+    sg.setAttribute('aSize', new THREE.BufferAttribute(ss, 1)); sg.setAttribute('aCol', new THREE.BufferAttribute(sc, 3));
+    const stars = new THREE.Points(sg, new THREE.ShaderMaterial({
+      uniforms: { k: { value: 0.8 }, pr: { value: renderer.getPixelRatio() } },
+      vertexShader: `attribute float aSize; attribute vec3 aCol; uniform float pr; varying vec3 vC; void main(){ vC = aCol; gl_PointSize = aSize * pr + 0.6; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+      fragmentShader: `uniform float k; varying vec3 vC; void main(){ float a = smoothstep(0.5, 0.0, length(gl_PointCoord - 0.5)) * k; gl_FragColor = vec4(vC * a, a); }`,
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
     scene.add(stars);
 
     // Mise en page : la courbe de la Terre traverse le bas de l'écran ; le texte reste au-dessus
@@ -529,6 +592,19 @@ footer p{margin:0 0 8px;line-height:1.55}
       if (!hit(hi - 1)) return null;
       for (let i = 0; i < 22; i++) { const m = (lo + hi) / 2; if (hit(m)) hi = m; else lo = m; }
       return hi;
+    }
+    // Le soleil affiché est posé sur le vrai bord visible de la Terre, et la lumière est réglée pour venir de lui.
+    // Au lever, il monte de 5° sous l'horizon à SUN_UP degrés au-dessus : le jour gagne alors le sol tout seul.
+    const SUN_AZ = -26 * D, SUN_UP = Number(P.get('up') || 15.5);
+    function placeSun() {
+      const C = earthGroup.position, w = camera.position.clone().sub(C), dist = w.length(); w.divideScalar(dist);
+      const right = new THREE.Vector3(1, 0, 0), up = new THREE.Vector3(0, 1, 0).addScaledVector(w, -w.y).normalize();
+      const N = up.multiplyScalar(Math.cos(SUN_AZ)).addScaledVector(right, Math.sin(SUN_AZ)).multiplyScalar(Math.sqrt(1 - (R / dist) ** 2)).addScaledVector(w, R / dist);
+      const p = C.clone().addScaledVector(N, R), T = p.clone().sub(camera.position).normalize();
+      const e = 1 - Math.pow(1 - U.rise.value, 3), el = (-5 + (SUN_UP + 5) * e) * D;
+      sunDir.copy(T).multiplyScalar(Math.cos(el)).addScaledVector(N, Math.sin(el)).normalize();
+      const at = p.addScaledVector(N, R * 0.004 * (2 * e - 1)).addScaledVector(T, 0.25);
+      [disc, core, halo, rays].forEach(o => o.position.copy(at));
     }
     function resize() {
       W = canvas.clientWidth; H = canvas.clientHeight;
@@ -548,11 +624,8 @@ footer p{margin:0 0 8px;line-height:1.55}
       R = (a * a + m * m) / (2 * m);
       earthGroup.position.set(0, yTop - R, 0); earthGroup.scale.setScalar(R);
       earthGroup.updateMatrixWorld(true);
-      // Le soleil se lève sur le bord, du côté où il se trouve
-      const dir = new THREE.Vector2(sunDir.x, sunDir.y).normalize();
-      const sun = new THREE.Vector3(dir.x * R * 1.0, yTop - R + dir.y * R * 1.0, -0.3);
-      [disc, core, halo, rays].forEach(o => o.position.copy(sun));
-      atmo.material.uniforms.sunPos.value.copy(sun); atmo.material.uniforms.sunR.value = R;
+      const au = atmo.material.uniforms; au.eye.value.copy(camera.position); au.center.value.copy(earthGroup.position); au.radius.value = R;
+      placeSun();
       const s = halfH * 2;
       const f = Math.min(1, Math.max(0.55, camera.aspect / 1.6));
       disc.scale.set(s * 0.05 * f, s * 0.05 * f, 1); core.scale.set(s * 0.2 * f, s * 0.2 * f, 1); halo.scale.set(s * 0.95 * f, s * 0.95 * f, 1); rays.scale.set(s * 0.42 * f, s * 0.42 * f, 1);
@@ -608,11 +681,12 @@ footer p{margin:0 0 8px;line-height:1.55}
     // Points réels posés sur la planète : villes (GeoNames) et aéroports (OurAirports), chargés à la première demande
     const dots = (url, style) => {
       const mat = new THREE.ShaderMaterial({
-        uniforms: { k: { value: 0 }, pr: { value: renderer.getPixelRatio() } },
-        vertexShader: `attribute float aSize; attribute vec3 aCol; uniform float pr; varying vec3 vCol; varying float vF;
+        uniforms: { k: { value: 0 }, size: { value: 1 }, dayFade: { value: 0 }, sunDir: U.sunDir, pr: { value: renderer.getPixelRatio() } },
+        vertexShader: `attribute float aSize; attribute vec3 aCol; uniform float pr, size, dayFade; uniform vec3 sunDir; varying vec3 vCol; varying float vF;
           void main(){ vec4 wp = modelMatrix * vec4(position, 1.0); vec3 n = normalize(wp.xyz - (modelMatrix * vec4(0.0, 0.0, 0.0, 1.0)).xyz);
             vF = smoothstep(0.0, 0.12, dot(n, normalize(cameraPosition - wp.xyz))); vCol = aCol;
-            gl_PointSize = aSize * pr; gl_Position = projectionMatrix * viewMatrix * wp; }`,
+            vF *= 1.0 - dayFade * smoothstep(-0.05, 0.05, dot(n, sunDir));
+            gl_PointSize = max(aSize * size, 1.0) * pr; gl_Position = projectionMatrix * viewMatrix * wp; }`,
         fragmentShader: `uniform float k; varying vec3 vCol; varying float vF;
           void main(){ float d = length(gl_PointCoord - 0.5); float a = smoothstep(0.5, 0.1, d) * vF * k; if (a < 0.003) discard; gl_FragColor = vec4(vCol * a, 1.0); }`,
         transparent: true, depthWrite: false, blending: THREE.AdditiveBlending
@@ -664,7 +738,8 @@ footer p{margin:0 0 8px;line-height:1.55}
 
     // Villes de plus de 15 000 habitants : la taille et l'éclat suivent la population (log10 de 4 à 8)
     const cityDots = dots('cities.b64.txt', b => { const p = b / 255; const w = 0.35 + 0.65 * p;
-      return [1.9 + 5.5 * Math.pow(p, 1.3), [w * 1.4, w * 1.4 * (0.82 + 0.14 * p), w * 1.4 * (0.6 + 0.32 * p)]]; });
+      return [1.9 + 5.5 * Math.pow(p, 1.3), [w * 1.55, w * 1.55 * (0.76 + 0.14 * p), w * 1.55 * (0.48 + 0.30 * p)]]; });
+    cityDots.load();
     // Aéroports avec vols réguliers : les grands en blanc bleuté, les moyens plus discrets
     const airDots = dots('airports.b64.txt', b => b ? [4.6, [1.0, 1.12, 1.25]] : [2.4, [0.45, 0.6, 0.85]]);
 
@@ -679,7 +754,6 @@ footer p{margin:0 0 8px;line-height:1.55}
       target.fill(0);
       if (active in LAYERS) target[LAYERS[active]] = 1;
       // La carte détaillée du relief n'est chargée que la première fois qu'on la demande
-      if (active === 'buildings') cityDots.load();
       if (active === 'water') riverLines.load();
       if (active === 'infrastructure') airDots.load();
       if ((active === 'relief' || active === 'vegetation') && !U.reliefMap.value) U.reliefMap.value = loader.load('assets/earth-relief' + sz + '.jpg', t => { t.anisotropy = aniso; U.hasRelief.value = 1; });
@@ -692,13 +766,20 @@ footer p{margin:0 0 8px;line-height:1.55}
     const watcher = new IntersectionObserver(es => { visible = es[0].isIntersecting; });
     watcher.observe(canvas);
     const clock = new THREE.Clock();
+    let slow = 0, seen = 0;
     function frame() {
       const dt = Math.min(clock.getDelta(), 0.05);
       if (visible) {
         const t = clock.elapsedTime;
+        // Appareil lent : on réduit la finesse plutôt que de laisser la planète saccader
+        if (++seen > 30) slow = dt > 0.03 ? slow + 1 : Math.max(0, slow - 1);
+        if (slow > 30 && renderer.getPixelRatio() > 1) {
+          const r = Math.max(1, renderer.getPixelRatio() * 0.75); renderer.setPixelRatio(r); slow = 0; seen = 0;
+          [stars.material, cityDots.mat, airDots.mat].forEach(m => { m.uniforms.pr.value = r; }); resize();
+        }
         if (!reduce) {
           earth.rotation.y += dt * 0.006;
-          clouds.rotation.y += dt * 0.0015;
+          U.cloudOff.value -= dt * 0.00024;
           U.rise.value = Math.min(1, U.rise.value + dt / 3.2);
         }
         const k = reduce ? 1 : Math.min(1, dt * 3);
@@ -706,13 +787,19 @@ footer p{margin:0 0 8px;line-height:1.55}
         L.set(L.x + (target[0] - L.x) * k, L.y + (target[1] - L.y) * k, L.z + (target[2] - L.z) * k, L.w + (target[3] - L.w) * k);
         routes.k += (target[4] - routes.k) * k; routes.update(t);
         U.veg.value += (target[5] - U.veg.value) * k;
-        cityDots.mat.uniforms.k.value = L.z; airDots.mat.uniforms.k.value = routes.k; riverLines.mat.uniforms.k.value = L.y;
+        // Les vraies villes brillent toujours sur la face de nuit ; le calque Buildings les agrandit
+        const cu = cityDots.mat.uniforms; cu.k.value = 0.85 + 0.15 * L.z; cu.size.value = 0.56 + 0.44 * L.z; cu.dayFade.value = 1 - L.z;
+        // Petite planète, petit écran : des lumières moins fortes, sinon l'Europe devient une tache
+        cu.k.value *= Math.min(1, Math.max(0.34, R / (Math.tan(camera.fov * D / 2) * 6) * H / 2 / 850));
+        cu.k.value *= 1 - 0.85 * Math.max(L.x, U.veg.value, L.y, L.w * 0.6); airDots.mat.uniforms.k.value = routes.k; riverLines.mat.uniforms.k.value = L.y;
         const e = 1 - Math.pow(1 - U.rise.value, 3);
         core.material.opacity = e * (0.94 + 0.06 * Math.sin(t * 0.9)); disc.material.opacity = e;
         rays.material.opacity = e * 0.75; rays.material.rotation = t * 0.01;
         U.time.value = t;
         halo.material.opacity = e * 0.9;
-        stars.material.opacity = 0.4 - 0.15 * e;
+        stars.material.uniforms.k.value = 0.9 - 0.25 * e;
+        if (!reduce) placeSun();
+        atmo.material.uniforms.dim.value = Math.min(1, L.z) * 0.35;
         earth.updateMatrixWorld(); U.pole.value.set(0, 1, 0).transformDirection(earth.matrixWorld);
         renderer.render(scene, camera);
       }
