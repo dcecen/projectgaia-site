@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GAIA · Earth Builders</title>
+<meta name="claude:search" content="Landing page for GAIA, a 1:1 copy of the Earth that serves as the base of an open, collaborative 3D world built by a community called the Earth Builders. A cinematic black hero shows the curve of the Earth at night from orbit, a sunrise on its edge, gold near the sun and blue along the rest of the atmosphere and seven small dark tiles along the curve, under a centred wide-spaced title; the tiles are photo-like blue-hour views in one style (snowy peaks, a winding river, a forest, glass towers, a highway over a railway, a sunrise over the Earth's edge, a cyclone from orbit), and tapping one shows that layer on the planet; white sections follow with a line diagram, a horizontal roadmap and a grid of 20 founder seats with the first ones taken, and the page closes on a black band with a golden horizon. Similar to a space-tech or digital twin product page.">
+<meta name="description" content="GAIA is a 1:1 copy of the Earth: the base of an open world that the Earth Builders build together, building by building.">
+<meta property="og:title" content="GAIA · Earth Builders">
+<meta property="og:description" content="The base of an open world, built together.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://earthbuilders.earth/">
+<meta property="og:image" content="https://earthbuilders.earth/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-tight-latin-200-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/inter-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/inter-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:200;font-display:swap;src:url(assets/fonts/inter-tight-latin-200-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:300;font-display:swap;src:url(assets/fonts/inter-tight-latin-300-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/inter-tight-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/inter-tight-latin-600-normal.woff2) format("woff2")}
+</style>
+<style>
+:root{color-scheme:dark;--ink:#ece7dc;--muted:#9a9488;--faint:#7f796e;--line:rgba(255,255,255,.09);--paper:#000;--stone:#000;--gold:#d4ad62;--gold-hi:#f0d49a;--gold-ink:#d4ad62;--night:#000;--night-ink:#ece7dc;--night-muted:#a39d91;--night-line:rgba(212,173,98,.22);--sky:#8cc2ff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:68px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;margin:0;font-weight:400;letter-spacing:-.01em}
+h2{font-size:clamp(32px,4.2vw,54px);line-height:1.08;max-width:16em;font-weight:200;color:#fff}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(20px,4vw)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font:600 15px Inter,sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.btn.gold{background:var(--gold);color:#16110a}
+.btn.gold:hover{background:var(--gold-hi)}
+.btn.line{border-color:rgba(212,173,98,.55);color:var(--night-ink)}
+.btn.line:hover{border-color:var(--gold);color:#fff}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.plain{border-color:#d3cdc1;color:var(--ink);background:#fff}
+a:focus-visible,.btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.lead{color:var(--muted);max-width:36em;margin:20px 0 0;font-size:19px;line-height:1.55}
+section{padding:clamp(96px,12vw,168px) 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.82);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:var(--night-ink)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:20px}
+.logo{display:flex;align-items:baseline;gap:12px;text-decoration:none;padding:12px 0}
+.logo b{font:300 20px "Inter Tight",sans-serif;letter-spacing:.42em;margin-right:-.42em}
+.logo span{font-size:13px;color:var(--night-muted);letter-spacing:.01em}
+.nav ul{display:flex;gap:30px;list-style:none;margin:0;padding:0;font-size:14px}
+.nav ul a{text-decoration:none;color:var(--night-muted);transition:color .2s}
+.nav ul a:hover{color:#fff}
+.nav .btn{min-height:44px;padding:0 20px;font-size:14px;font-weight:500}
+@media(max-width:760px){.nav ul{display:none}}
+</style>
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top"><b>GAIA</b><span>Earth Builders</span></a>
+    <ul>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#layers">The base</a></li>
+      <li><a href="#roadmap">Roadmap</a></li>
+      <li><a href="#founders">Founders</a></li>
+    </ul>
+    <a class="btn line" href="#join">Join</a>
+  </div>
+</nav>
+
+<style>
+.hero{position:relative;background:#000;color:var(--night-ink);overflow:hidden;height:clamp(680px,calc(100svh - 64px),1000px)}
+#earth{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0}
+.hcopy{position:relative;z-index:2;text-align:center;padding-top:clamp(28px,5vh,72px)}
+.hero .sub{font:500 14px Inter,sans-serif;color:var(--gold);margin:0;display:inline-flex;align-items:center;gap:14px}
+.hero .sub::before,.hero .sub::after{content:"";width:32px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.hero .sub::after{transform:scaleX(-1)}
+.hero h1{font-weight:200;font-size:clamp(60px,9vw,136px);line-height:.95;letter-spacing:.34em;text-indent:.34em;color:#fff;margin:24px 0 0}
+.hero p.intro{color:var(--night-muted);font-size:clamp(17px,1.5vw,20px);max-width:34em;margin:20px auto 26px;line-height:1.5}
+.hero p.intro b{color:var(--night-ink);font-weight:500}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.icons{position:absolute;inset:0;z-index:2;pointer-events:none}
+.ic{border:0;padding:0;font:inherit;color:inherit;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent}
+.ic:hover::after{box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+.ic[aria-pressed=true]{translate:0 -6px}
+.ic[aria-pressed=true]::after{box-shadow:inset 0 0 0 1px var(--gold)}
+.ic:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.ic{position:absolute;left:0;top:0;width:clamp(44px,6.8vw,104px);aspect-ratio:1;border-radius:14px;overflow:hidden;background:#050403;box-shadow:0 26px 50px -14px rgba(0,0,0,.95);opacity:0;transition:opacity 1.1s ease,translate 1.1s cubic-bezier(.2,.7,.2,1);translate:0 18px}
+.ic.on{opacity:1;translate:0 0}
+.ic.on[aria-pressed=true]{translate:0 -6px}
+.ic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ic::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);pointer-events:none;transition:box-shadow .3s}
+.ic{container-type:inline-size}.ic span{position:absolute;left:0;right:0;bottom:0;padding:18px 2px 7px;text-align:center;font-size:clamp(9px,13.5cqi,12px);letter-spacing:.01em;line-height:1.2;color:rgba(255,255,255,.82);background:linear-gradient(transparent,rgba(0,0,0,.7))}
+.hero.flat .icons{position:absolute;inset:auto 0 32px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.hero.flat .ic{position:relative;opacity:1;translate:none}
+@media(max-width:1040px){.ic span{display:none}}@media(max-width:700px){.ic{border-radius:11px}}
+@media(min-width:701px) and (max-width:1100px){.ic span{font-size:10.5px}}
+@media (prefers-reduced-motion:reduce){.ic{transition:none}}
+</style>
+<header class="hero" id="top">
+  <canvas id="earth" role="img" aria-label="The curve of the Earth at night, seen from orbit, as the sun rises behind its edge: gold where the sun appears, a thin blue line of atmosphere everywhere else"></canvas>
+  <div class="hcopy wrap">
+    <h1>GAIA</h1>
+    <p class="intro">The whole Earth at 1:1 scale. <b>Walk it, then build on it.</b></p>
+    <div class="ctas">
+      <a class="btn gold" href="#founders">Become a founding builder</a>
+    </div>
+  </div>
+  <div class="icons" role="group" aria-label="The layers of the base: choose one to see it on the planet">
+    <button type="button" class="ic" data-layer="relief" aria-pressed="false" aria-label="Relief"><img src="assets/layers/relief.jpg" alt="" width="240" height="240"><span aria-hidden="true">Relief</span></button>
+    <button type="button" class="ic" data-layer="water" aria-pressed="false" aria-label="Water"><img src="assets/layers/water.jpg" alt="" width="240" height="240"><span aria-hidden="true">Water</span></button>
+    <button type="button" class="ic" data-layer="vegetation" aria-pressed="false" aria-label="Vegetation"><img src="assets/layers/vegetation.jpg" alt="" width="240" height="240"><span aria-hidden="true">Vegetation</span></button>
+    <button type="button" class="ic key" data-layer="buildings" aria-pressed="false" aria-label="Buildings"><img src="assets/layers/buildings.jpg" alt="" width="240" height="240"><span aria-hidden="true">Buildings</span></button>
+    <button type="button" class="ic" data-layer="infrastructure" aria-pressed="false" aria-label="Infrastructure"><img src="assets/layers/infrastructure.jpg" alt="" width="240" height="240"><span aria-hidden="true">Infrastructure</span></button>
+    <button type="button" class="ic" data-layer="sky" aria-pressed="false" aria-label="Sky"><img src="assets/layers/sky.jpg" alt="" width="240" height="240"><span aria-hidden="true">Sky</span></button>
+    <button type="button" class="ic" data-layer="weather" aria-pressed="false" aria-label="Weather"><img src="assets/layers/weather.jpg" alt="" width="240" height="240"><span aria-hidden="true">Weather</span></button>
+  </div>
+</header>
+
+<style>
+.flow{list-style:none;margin:72px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;position:relative}
+.flow::before{content:"";position:absolute;top:21px;left:22px;right:0;height:1px;background:linear-gradient(90deg,var(--gold) 0 33%,var(--line) 33%)}
+.flow li{position:relative}
+.flow .dot{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:400 15px "Inter Tight",sans-serif;background:#000;color:var(--faint);box-shadow:inset 0 0 0 1px var(--line);position:relative}
+.flow li:first-child .dot{background:#000;color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.flow h3{font-size:22px;margin:28px 0 10px;line-height:1.2;font-weight:400}
+.flow p{margin:0;color:var(--muted);max-width:22em}
+.flow .now{display:inline-block;margin-left:10px;font:600 12px Inter,sans-serif;color:var(--gold-ink);vertical-align:3px}
+@media(max-width:820px){.flow{grid-template-columns:1fr;gap:36px;padding-left:68px}.flow::before{top:0;bottom:0;left:21px;right:auto;width:1px;height:auto;background:linear-gradient(180deg,var(--gold) 0 30%,var(--line) 30%)}.flow .dot{position:absolute;left:-68px;top:-2px}.flow h3{margin-top:0}}
+</style>
+<section id="how">
+  <div class="wrap">
+    <h2>A base today. An open world, built together, tomorrow.</h2>
+    <ol class="flow">
+      <li><div class="dot">1</div><h3>We lay the base<span class="now">In progress</span></h3><p>The whole Earth at 1:1 scale, from open data. Walk it anywhere, under the real sun and weather.</p></li>
+      <li><div class="dot">2</div><h3>You build on it</h3><p>Model a building in any 3D tool and place it where it really stands.</p></li>
+      <li><div class="dot">3</div><h3>The world grows</h3><p>Every building carries its builder's name.</p></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.layers{background:transparent}
+.layers .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(40px,6vw,96px);align-items:start}
+.lyr{list-style:none;margin:0;padding:0}
+.lyr li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:20px;padding:22px 0;border-top:1px solid var(--line)}
+.lyr li:last-child{border-bottom:1px solid var(--line)}
+.lyr img{width:52px;height:52px;border-radius:10px;display:block;box-shadow:0 0 0 1px rgba(255,255,255,.1);margin-top:2px}
+.lyr h3{font-size:19px;line-height:1.3;margin:0 0 4px;font-weight:400}
+.lyr p{margin:0;color:var(--muted);font-size:16px}
+.lyr .you h3{color:var(--gold-ink)}
+.layers .lead.physics{margin-top:16px;font-size:17px;color:var(--faint)}
+@media(max-width:900px){.layers .wrap{grid-template-columns:1fr}}
+</style>
+<section id="layers" class="layers">
+  <div class="wrap">
+    <div>
+      <h2>What the base is made of.</h2>
+      <p class="lead">Every layer follows the real world. Nothing is drawn just to look pretty.</p>
+      <p class="lead physics">And the same physics as on Earth: gravity, solid ground, solid walls. What you drop falls.</p>
+    </div>
+    <ul class="lyr">
+      <li><img src="assets/layers/relief.jpg" alt="" width="52" height="52" loading="lazy"><div><h3>Relief</h3><p>Mountains and valleys at their measured height.</p></div></li>
+      <li><img src="assets/layers/water.jpg" alt="" width="52" height="52" loading="lazy"><div><h3>Water</h3><p>Oceans, lakes and rivers where they really are.</p></div></li>
+      <li><img src="assets/layers/vegetation.jpg" alt="" width="52" height="52" loading="lazy"><div><h3>Vegetation</h3><p>Forests and fields where they really grow.</p></div></li>
+      <li><img src="assets/layers/sky.jpg" alt="" width="52" height="52" loading="lazy"><div><h3>Sky</h3><p>The sun at its true position, day and night.</p></div></li>
+      <li><img src="assets/layers/weather.jpg" alt="" width="52" height="52" loading="lazy"><div><h3>Weather</h3><p>Live weather: if it rains there, it rains here.</p></div></li>
+      <li><img src="assets/layers/infrastructure.jpg" alt="" width="52" height="52" loading="lazy"><div><h3>Infrastructure</h3><p>Roads, railways, ports, airports and their traffic.</p></div></li>
+      <li class="you"><img src="assets/layers/buildings.jpg" alt="" width="52" height="52" loading="lazy"><div><h3>Buildings</h3><p>Modelled by the Earth Builders, placed where they really stand, each signed with its builder’s name.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.road{list-style:none;margin:72px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative}
+.road::before{content:"";position:absolute;top:7px;left:0;right:0;height:1px;background:linear-gradient(90deg,var(--gold) 0 10%,var(--line) 10% 80%,transparent 80%),repeating-linear-gradient(90deg,var(--gold) 0 4px,transparent 4px 9px)}
+.road li{position:relative;padding:36px 24px 0 0}
+.road li::before{content:"";position:absolute;top:0;left:0;width:15px;height:15px;border-radius:50%;background:#000;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+.road .now::before{background:var(--gold);box-shadow:0 0 0 5px rgba(212,173,98,.22)}
+.road .goal::before{background:var(--ink);box-shadow:none}
+.road .when{font:500 14px Inter,sans-serif;color:var(--faint)}
+.road .now .when{color:var(--gold-ink)}
+.road h3{font-size:19px;line-height:1.25;margin:8px 0 8px;font-weight:400}
+.road p{margin:0;color:var(--muted);font-size:15px}
+.note{margin-top:48px;color:var(--faint);font-size:15px;max-width:42em}
+@media(max-width:900px){.road{grid-template-columns:1fr;padding-left:36px}.road::before{top:0;bottom:0;left:7px;right:auto;width:1px;height:auto;background:linear-gradient(180deg,var(--gold) 0 14%,var(--line) 14%)}.road li{padding:0 0 32px}.road li::before{left:-36px;top:3px}}
+</style>
+<section id="roadmap">
+  <div class="wrap">
+    <h2>Honest about where we are.</h2>
+    <ol class="road">
+      <li class="now"><div class="when">Early 2027 · now</div><h3>The base</h3><p>The whole planet in 3D, ready to be built on.</p></li>
+      <li><div class="when">Summer 2027</div><h3>First districts</h3><p>The first areas, built on the base by its first builders.</p></li>
+      <li><div class="when">Autumn 2027</div><h3>Closed launch</h3><p>Accounts, model uploads and checks, for 20 founding builders.</p></li>
+      <li><div class="when">2028</div><h3>Open to everyone</h3><p>Anyone can explore and build, anywhere on Earth.</p></li>
+      <li class="goal"><div class="when">The goal</div><h3>An open world</h3><p>A living copy of the Earth, built by thousands of people and open to all.</p></li>
+    </ol>
+    <p class="note">Goals, not promises. Every step is shared as it happens.</p>
+  </div>
+</section>
+
+<style>
+.founders{}
+.founders .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:start}
+.seats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.seats div{aspect-ratio:1;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);display:grid;place-items:center;font:300 15px "Inter Tight",sans-serif;color:#7f796e;background:transparent}
+.seats .taken{background:rgba(212,173,98,.08);box-shadow:inset 0 0 0 1px rgba(212,173,98,.55);color:var(--gold)}
+.seats .taken svg{width:34%;height:auto;stroke:var(--gold);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.seatcap{margin:16px 0 0;color:var(--faint);font-size:14px}
+.perks{list-style:none;margin:40px 0 0;padding:0}
+.perks li{padding:18px 0;border-top:1px solid var(--line)}
+.perks strong{display:block;font:400 18px "Inter Tight",sans-serif;margin-bottom:2px;color:#fff}
+.perks span{color:var(--muted);font-size:16px}
+.free{margin:28px 0 0;font-size:15px;color:var(--gold)}
+@media(max-width:900px){.founders .wrap{grid-template-columns:1fr}}
+</style>
+<section id="founders" class="founders">
+  <div class="wrap">
+    <div>
+      <h2>Twenty builders to lay the first stones.</h2>
+      <p class="lead">You model, rebuild cities, or love the places you know? Help shape this world.</p>
+      <ul class="perks">
+        <li><strong>A permanent founder badge</strong><span>On your profile and on every building you sign.</span></li>
+        <li><strong>Your landmark first</strong><span>Choose the building you want to rebuild before anyone else.</span></li>
+        <li><strong>A voice in the rules</strong><span>How models are checked, how places are shared, what comes next.</span></li>
+      </ul>
+      <p class="free">Nothing to buy, ever. GAIA sells no land and no tokens.</p>
+    </div>
+    <div>
+      <div class="seats" id="seats" role="img" aria-label="20 founder seats: 4 taken, 16 still open"></div>
+      <p class="seatcap">20 founder seats. 4 taken, 16 still open. Applications start with the Discord.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.join{position:relative;background:var(--night);color:var(--night-ink);overflow:hidden;text-align:center;padding-bottom:clamp(170px,19vw,290px)}
+.join::before{content:"";position:absolute;left:50%;bottom:-128vw;width:140vw;height:140vw;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,#060606 97%,transparent 100%);box-shadow:0 -1px 0 rgba(200,226,255,.85),0 -3px 10px rgba(120,175,255,.55),0 -14px 44px rgba(212,173,98,.4),0 -44px 120px rgba(212,173,98,.16);pointer-events:none}
+.join::after{content:"";position:absolute;left:50%;bottom:clamp(-60px,-4vw,-20px);width:min(900px,90vw);height:200px;transform:translateX(-50%);background:radial-gradient(50% 50% at 50% 100%,rgba(255,220,160,.35),transparent 70%);pointer-events:none}
+.join .wrap{position:relative;z-index:1;max-width:820px}
+.join h2{margin:0 auto;color:#fff}
+.join .lead{margin:20px auto 0;color:var(--night-muted)}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:36px}
+#soon{margin:32px auto 0;color:var(--gold);font-size:15px}
+.mail{margin:36px 0 0}.mail .btn{font-weight:400;letter-spacing:.01em}
+</style>
+<section id="join" class="join">
+  <div class="wrap">
+    <h2>Be there when the first stone is laid.</h2>
+    <p class="lead">Follow the build and apply for a founder seat.</p>
+    <p class="mail"><a class="btn line" id="mail" href="#join">hello [at] earthbuilders [dot] earth</a></p>
+    <div class="links" id="links"></div>
+    <p id="soon">The Discord and the social channels open very soon.</p>
+  </div>
+</section>
+
+<style>
+footer{background:var(--night);color:var(--faint);font-size:13px;padding:0 0 56px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,.8fr) repeat(3,minmax(0,1fr));gap:36px;padding-top:40px;border-top:1px solid var(--line)}
+footer .brand b{display:block;font:300 18px "Inter Tight",sans-serif;letter-spacing:.42em;color:var(--night-ink);margin-bottom:8px}
+footer h3{font:600 14px Inter,sans-serif;color:var(--night-ink);margin-bottom:8px;letter-spacing:0}
+footer p{margin:0 0 8px;line-height:1.55}
+@media(max-width:900px){footer .wrap{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){footer .wrap{grid-template-columns:1fr}}
+</style>
+<footer>
+  <div class="wrap">
+    <div class="brand"><b>GAIA</b><p>An independent project, built from France.</p></div>
+    <div id="privacy">
+      <h3>Privacy</h3>
+      <p>This site sets no cookies, collects no personal data and loads nothing from other services: fonts, code and images are all served from here.</p>
+    </div>
+    <div>
+      <h3>Credits</h3>
+      <p>Earth imagery, clouds and relief: NASA Blue Marble and Black Marble (public domain), prepared by the three-globe project. Detailed relief: Natural Earth and NOAA ETOPO1 (public domain). Rivers: Natural Earth (public domain). Cities: GeoNames (CC BY 4.0). Airports: OurAirports (public domain). The air routes and shipping lanes drawn on the planet are examples, not live traffic.</p><p>Layer illustrations: generated with AI (ChatGPT); they illustrate each layer and are not data.</p><p>3D: three.js (MIT licence). Typefaces: Inter and Inter Tight (SIL Open Font License).</p>
+    </div>
+    <div>
+      <h3>Legal notice</h3>
+      <p>Publisher: a private individual publishing on a non-professional basis, who remains anonymous as allowed by French law (LCEN, art. 1-1, II).</p>
+      <p>Host: GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States. Phone: +1 877 448 4820.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/lib/three.min.js"></script>
+<script>
+{
+  /* ---------- Liens de la communauté : colle ici l'adresse de chaque compte quand il existe ---------- */
+  const LINKS = {
+    discord: '',
+    youtube: '',
+    tiktok: '',
+    instagram: '',
+    x: ''
+  };
+  const NAMES = { discord: 'Join the Discord', youtube: 'YouTube', tiktok: 'TikTok', instagram: 'Instagram', x: 'X' };
+  const box = document.getElementById('links');
+  for (const k of Object.keys(LINKS)) {
+    if (!LINKS[k]) continue;
+    const a = document.createElement('a');
+    a.className = 'btn ' + (k === 'discord' ? 'gold' : 'line'); a.href = LINKS[k]; a.target = '_blank'; a.rel = 'noopener'; a.textContent = NAMES[k];
+    box.appendChild(a);
+  }
+  if (box.children.length) document.getElementById('soon').hidden = true;
+
+  /* ---------- Les 20 places de fondateurs : change TAKEN quand une place est prise ---------- */
+  const TAKEN = 4;
+  const mark = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  document.getElementById('seats').innerHTML = Array.from({ length: 20 }, (_, i) =>
+    i < TAKEN ? `<div class="taken" aria-hidden="true">${mark}</div>` : `<div aria-hidden="true">${i + 1}</div>`).join('');
+
+  /* ---------- La courbe de la Terre vue de l'orbite, au moment où le soleil se lève derrière son bord ---------- */
+  // Sans WebGL (ou si three.js ne charge pas), les tuiles s'alignent simplement en bas du ciel noir
+  const flat = () => { document.querySelector('.hero').classList.add('flat'); document.querySelectorAll('.ic').forEach(b => { b.disabled = true; b.style.cursor = 'default'; }); };
+  let gl = null;
+  try { gl = window.THREE ? new THREE.WebGLRenderer({ canvas: document.getElementById('earth'), antialias: true, alpha: true }) : null; } catch (err) { gl = null; }
+  if (!gl) flat();
+  if (gl) {
+    const D = Math.PI / 180;
+    const P = new URLSearchParams(location.search);
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches || P.has('still');
+    const hero = document.querySelector('.hero');
+    const canvas = document.getElementById('earth');
+    const tiles = [...document.querySelectorAll('.ic')];
+    const renderer = gl;
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(22, 1, 0.1, 200);
+    camera.position.set(0, 0, 6);
+
+    // Le soleil est juste derrière le bord de la Terre, un peu à gauche du centre
+    const sunDir = new THREE.Vector3(-0.14, 0.3, -1).normalize();
+    const loader = new THREE.TextureLoader();
+    const aniso = renderer.capabilities.getMaxAnisotropy();
+    const tex = f => { const t = loader.load('assets/' + f); t.anisotropy = aniso; return t; };
+    // Phones get 2048-pixel textures: same image, a quarter of the weight
+    const sz = Math.min(screen.width, screen.height) >= 700 && innerWidth >= 760 ? '' : '-2k';
+    const U = {
+      dayMap: { value: tex('earth-day' + sz + '.jpg') }, nightMap: { value: tex('earth-night.jpg') },
+      waterMap: { value: tex('earth-water.jpg') }, bumpMap: { value: tex('earth-bump.jpg') },
+      sunDir: { value: sunDir }, pole: { value: new THREE.Vector3(0, 1, 0) }, rise: { value: reduce ? 1 : 0 }, time: { value: 0 }, layer: { value: new THREE.Vector4(0, 0, 0, 0) }, veg: { value: 0 }, reliefMap: { value: null }, hasRelief: { value: 0 }
+    };
+
+    // Le sol : nuit et lumières des villes ; près du bord, le relief et les océans prennent la lumière rasante
+    const earthMat = new THREE.ShaderMaterial({
+      uniforms: U,
+      extensions: { derivatives: true },
+      vertexShader: `varying vec2 vUv; varying vec3 vN; varying vec3 vP;
+        void main(){ vUv = uv; vN = normalize(mat3(modelMatrix) * normal); vec4 wp = modelMatrix * vec4(position,1.0); vP = wp.xyz; gl_Position = projectionMatrix * viewMatrix * wp; }`,
+      fragmentShader: `uniform sampler2D dayMap, nightMap, waterMap, bumpMap, reliefMap; uniform vec3 sunDir, pole; uniform float rise, time, veg, hasRelief; uniform vec4 layer;
+        varying vec2 vUv; varying vec3 vN; varying vec3 vP;
+        float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+        float vnoise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+          return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y); }
+        float wsoft(vec2 uv, vec2 d){ return 0.25 * (texture2D(waterMap, uv + d).r + texture2D(waterMap, uv - d).r + texture2D(waterMap, uv + vec2(d.x, -d.y)).r + texture2D(waterMap, uv + vec2(-d.x, d.y)).r); }
+        vec3 soft(vec3 c){ return mix(c, 0.8 + 0.2 * (1.0 - exp(-(c - 0.8) / 0.2)), step(0.8, c)); }
+        void main(){
+          vec3 N0 = normalize(vN); vec3 V = normalize(cameraPosition - vP);
+          vec3 E = normalize(cross(pole, N0)); vec3 Nn = cross(N0, E);
+          vec2 tx = vec2(1.0/2048.0, 1.0/1024.0);
+          float hx = texture2D(bumpMap, vUv + vec2(tx.x,0.0)).r - texture2D(bumpMap, vUv - vec2(tx.x,0.0)).r;
+          float hy = texture2D(bumpMap, vUv + vec2(0.0,tx.y)).r - texture2D(bumpMap, vUv - vec2(0.0,tx.y)).r;
+          vec3 N = normalize(N0 - 3.0 * (hx * E + hy * Nn));
+          float d0 = dot(N0, sunDir);
+          float lit = smoothstep(-0.03, 0.14, d0);
+          vec3 day = pow(texture2D(dayMap, vUv).rgb, vec3(1.1)) * 1.1;
+          float water = smoothstep(0.3, 0.7, texture2D(waterMap, vUv).r);
+          // Sol éclairé : lumière rasante dorée près du terminateur, océans un peu plus profonds
+          vec3 sunCol = mix(vec3(1.0, 0.86, 0.7), vec3(1.0, 0.98, 0.95), smoothstep(0.0, 0.2, d0));
+          vec3 dayCol = day * sunCol * (0.03 + 1.5 * max(dot(N, sunDir), 0.0));
+          dayCol = mix(dayCol, dayCol * vec3(0.75, 0.88, 1.08), water * 0.6);
+          // Reflet du soleil sur la mer : vagues fines, Fresnel, un lobe très net et un halo plus large
+          vec2 wq = vUv * vec2(6144.0, 3072.0);
+          vec3 Nw = normalize(N0 + 0.03 * ((vnoise(wq + time * 0.35) - 0.5) * E + (vnoise(wq * 1.37 + 17.0 - time * 0.25) - 0.5) * Nn));
+          vec3 H = normalize(sunDir + V);
+          float ndh = max(dot(Nw, H), 0.0);
+          float F = 0.02 + 0.98 * pow(1.0 - max(dot(V, H), 0.0), 5.0);
+          float glint = (pow(ndh, 1400.0) * 3.0 + pow(ndh, 220.0) * 0.8 + pow(ndh, 28.0) * 0.22) * F;
+          dayCol += vec3(1.0, 0.93, 0.82) * glint * water * lit * 1.8;
+          // Nuit : lumières des villes, rendues en grappes fines plutôt qu'en taches floues
+          vec3 nl = texture2D(nightMap, vUv).rgb; float lum = max(max(nl.r, nl.g), nl.b);
+          float base = clamp((lum - 0.28) / 0.62, 0.0, 1.0);
+          float fine = vnoise(vUv * vec2(16384.0, 8192.0)) * 0.6 + vnoise(vUv * vec2(5120.0, 2560.0)) * 0.4;
+          float city = pow(base, 1.25) * (0.3 + 1.5 * smoothstep(0.4, 0.85, fine)) * (1.0 + 0.6 * layer.z);
+          vec3 nightCol = vec3(1.0, 0.74, 0.42) * city * 2.0 + vec3(1.0, 0.6, 0.25) * base * 0.35 * layer.z + day * vec3(0.02, 0.028, 0.048);
+          vec3 col = mix(nightCol, dayCol * rise, lit * (1.0 - 0.92 * layer.z));
+          col += vec3(1.0, 0.55, 0.3) * exp(-pow(d0 / 0.025, 2.0)) * 0.05 * rise;
+          float fr = pow(1.0 - max(dot(N0, V), 0.0), 7.0);
+          col += vec3(0.72, 0.84, 1.0) * fr * smoothstep(-0.15, 0.2, d0) * 0.75 * rise;
+          col += vec3(0.3, 0.55, 1.0) * fr * 0.3 * (1.0 - smoothstep(-0.1, 0.25, d0));
+          // Calques choisis par le visiteur : le relief ombré en or, les côtes tracées, les océans révélés
+          vec3 Lr = normalize(vec3(-0.5, 0.75, 0.45));
+          vec3 Nr = normalize(N0 - 10.0 * (hx * E + hy * Nn));
+          float hs = clamp(0.42 + 9.0 * dot(Nr - N0, Lr), 0.0, 1.0);
+          col += layer.x * (1.0 - hasRelief) * (1.0 - water) * (1.0 - 0.6 * lit) * vec3(0.9, 0.8, 0.6) * (0.05 + 0.95 * pow(hs, 2.4));
+          // Carte du relief : ombrage fin des terres (Natural Earth) et du fond des océans (NOAA ETOPO1),
+          // teinté par l'altitude réelle : plaines bleu ardoise, hauts plateaux dorés, sommets blancs
+          vec3 rl = texture2D(reliefMap, vUv).rgb;
+          float el = sqrt(texture2D(bumpMap, vUv).r);
+          vec3 tint = mix(vec3(0.2, 0.25, 0.33), vec3(0.8, 0.7, 0.5), smoothstep(0.08, 0.55, el));
+          tint = mix(tint, vec3(1.0, 0.97, 0.92), smoothstep(0.6, 0.9, el));
+          vec3 landRelief = tint * (0.08 + 1.7 * pow(rl.r, 2.1));
+          vec3 seaRelief = mix(vec3(0.008, 0.025, 0.07), vec3(0.045, 0.13, 0.26), smoothstep(0.35, 0.9, rl.b)) * (0.45 + 1.1 * rl.g);
+          vec3 reliefCol = mix(landRelief, seaRelief, water) * (0.8 + 0.25 * lit);
+          col = mix(col, reliefCol, layer.x * hasRelief);
+          // Calque de l'eau : côtes en traits fins et nets, puis lignes de large comme sur une carte marine
+          float w0 = wsoft(vUv, tx * 0.7);
+          float coastLine = 1.0 - smoothstep(0.0, fwidth(w0) * 1.4, abs(w0 - 0.5));
+          float w1 = wsoft(vUv, tx * 3.0), w2 = wsoft(vUv, tx * 7.5), w3 = wsoft(vUv, tx * 14.0);
+          float iso1 = 1.0 - smoothstep(0.0, fwidth(w1) * 1.3, abs(w1 - 0.66));
+          float iso2 = 1.0 - smoothstep(0.0, fwidth(w2) * 1.3, abs(w2 - 0.76));
+          float iso3 = 1.0 - smoothstep(0.0, fwidth(w3) * 1.3, abs(w3 - 0.84));
+          float wave = 0.55 + 0.45 * sin(time * 1.1 - w3 * 22.0);
+          float sea = smoothstep(0.45, 0.55, w0);
+          vec3 waterLayer = sea * mix(vec3(0.02, 0.07, 0.16), vec3(0.005, 0.02, 0.06), smoothstep(0.7, 1.0, w3))
+            + coastLine * vec3(0.8, 0.93, 1.0) * 1.25
+            + sea * (iso1 * 0.8 + iso2 * 0.6 * wave + iso3 * 0.42 * wave) * vec3(0.38, 0.66, 1.0)
+            + exp(-pow((w1 - 0.5) / 0.1, 2.0)) * vec3(0.2, 0.42, 0.9) * 0.12;
+          col = mix(col, col * 0.55, layer.y * (1.0 - sea));
+          col += layer.y * waterLayer;
+          float dsum = day.r + day.g + day.b + 1e-4, gi = day.g / dsum;
+          float green = smoothstep(-0.03, 0.04, day.g - day.r) * smoothstep(0.34, 0.42, gi)
+            * (1.0 - smoothstep(0.55, 0.8, max(max(day.r, day.g), day.b))) * (1.0 - water);
+          float sh = mix(1.0, 0.2 + 1.6 * pow(rl.r, 1.8), hasRelief);
+          vec3 vegCol = mix(vec3(0.5, 0.52, 0.3), vec3(0.14, 0.62, 0.36), smoothstep(0.4, 0.56, gi)) * (0.3 + 0.7 * green);
+          vec3 vegMap = mix(vec3(0.09, 0.1, 0.12), vegCol, green) * sh;
+          vegMap = mix(vegMap, vec3(0.006, 0.016, 0.04), water);
+          col = mix(col, vegMap, veg);
+          gl_FragColor = vec4(soft(col), 1.0);
+        }`
+    });
+
+    const earthGroup = new THREE.Group(); scene.add(earthGroup);
+    const spin = new THREE.Group(); spin.rotation.x = Number(P.get('tx') || -0.35); earthGroup.add(spin);
+    const SEG = [384, 192];
+    const earth = new THREE.Mesh(new THREE.SphereGeometry(1, SEG[0], SEG[1]), earthMat);
+    earth.rotation.y = Number(P.get('lon') || -1.8);  // starts over Europe; the slow spin then drifts west, as the real Earth turns
+    spin.add(earth);
+
+    // Les nuages, une couche à part qui attrape la première lumière
+    const clouds = new THREE.Mesh(new THREE.SphereGeometry(1.006, SEG[0], SEG[1]), new THREE.ShaderMaterial({
+      uniforms: { cloudMap: { value: tex('earth-clouds' + sz + '.jpg') }, sunDir: U.sunDir, rise: U.rise, layer: U.layer },
+      vertexShader: `varying vec2 vUv; varying vec3 vN; void main(){ vUv = uv; vN = normalize(mat3(modelMatrix) * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
+      fragmentShader: `uniform sampler2D cloudMap; uniform vec3 sunDir; uniform float rise; uniform vec4 layer; varying vec2 vUv; varying vec3 vN;
+        void main(){ float c = texture2D(cloudMap, vUv).r; float d = dot(normalize(vN), sunDir);
+          vec3 lit = mix(vec3(1.0, 0.85, 0.72), vec3(1.0, 0.98, 0.96), smoothstep(0.02, 0.2, d)) * (0.2 + 1.2 * max(d, 0.0));
+          vec3 night = mix(vec3(0.012, 0.014, 0.02), vec3(0.42, 0.38, 0.32), layer.w);
+          vec3 col = mix(night, lit * rise, smoothstep(-0.06, 0.14, d));
+          gl_FragColor = vec4(col, c * (0.9 + 0.1 * layer.w) * (1.0 - 0.85 * layer.x)); }`,
+      transparent: true, depthWrite: false
+    }));
+    earth.add(clouds);
+
+    // L'atmosphère : un liseré fin tout le long du bord, très lumineux du côté du soleil
+    const atmo = new THREE.Mesh(new THREE.SphereGeometry(1.028, 256, 128), new THREE.ShaderMaterial({
+      uniforms: { sunDir: U.sunDir, rise: U.rise, sunPos: { value: new THREE.Vector3() }, sunR: { value: 1 } },
+      vertexShader: `varying vec3 vNW; varying vec3 vP;
+        void main(){ vNW = normalize(mat3(modelMatrix) * normal); vec4 wp = modelMatrix * vec4(position,1.0); vP = wp.xyz; gl_Position = projectionMatrix * viewMatrix * wp; }`,
+      fragmentShader: `uniform vec3 sunDir, sunPos; uniform float rise, sunR; varying vec3 vNW; varying vec3 vP;
+        void main(){
+          vec3 V = normalize(cameraPosition - vP);
+          float t = clamp(-dot(vNW, V) / 0.24, 0.0, 1.0);
+          float side = smoothstep(-0.4, 0.6, dot(vNW, sunDir));
+          float fwd = pow(max(dot(-V, sunDir), 0.0), 6.0);
+          float a = pow(t, 2.2) * (0.2 + side * (0.45 + 2.4 * fwd) * rise);
+          vec3 c = mix(vec3(1.0, 0.88, 0.7), vec3(1.0, 0.98, 0.94), clamp(fwd * 1.5, 0.0, 1.0));
+          c = mix(vec3(0.36, 0.62, 1.0), c, smoothstep(0.35, 0.8, dot(vNW, sunDir)));
+          // Autour du soleil, le liseré bleu s'efface et devient la lumière du soleil, au lieu de passer devant lui
+          float near = exp(-pow(length(vP.xy - sunPos.xy) / (0.16 * sunR), 2.0));
+          c = mix(c, vec3(1.0, 0.95, 0.86), near);
+          a *= 1.0 - 0.75 * exp(-pow(length(vP.xy - sunPos.xy) / (0.05 * sunR), 2.0));
+          gl_FragColor = vec4(c, clamp(a, 0.0, 1.0));
+        }`,
+      side: THREE.BackSide, transparent: true, depthWrite: false
+    }));
+    earthGroup.add(atmo); atmo.renderOrder = 1;
+
+    // L'éclat du soleil : un cœur blanc, un halo doré et un trait horizontal très fin
+    const glow = (stops) => {
+      const c = document.createElement('canvas'); c.width = c.height = 256;
+      const g = c.getContext('2d'), gr = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+      stops.forEach(([o, s]) => gr.addColorStop(o, s)); g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
+      return new THREE.CanvasTexture(c);
+    };
+    const sprite = (map, depthTest = false) => new THREE.Sprite(new THREE.SpriteMaterial({ map, blending: THREE.AdditiveBlending, depthWrite: false, depthTest, transparent: true }));
+    // Le disque du soleil est caché en partie par la Terre : il « pointe » au-dessus du bord
+    const disc = sprite(glow([[0, 'rgba(255,255,255,1)'], [0.22, 'rgba(255,253,245,1)'], [0.3, 'rgba(255,240,210,.6)'], [0.55, 'rgba(255,220,170,.1)'], [1, 'rgba(0,0,0,0)']]), true);
+    const core = sprite(glow([[0, 'rgba(255,253,245,.95)'], [0.1, 'rgba(255,242,215,.6)'], [0.35, 'rgba(240,205,150,.14)'], [1, 'rgba(0,0,0,0)']]));
+    const halo = sprite(glow([[0, 'rgba(255,232,190,.4)'], [0.35, 'rgba(180,170,150,.08)'], [1, 'rgba(0,0,0,0)']]));
+    // Les fines aigrettes de diffraction, comme sur une vraie photo du soleil
+    const rays = (() => {
+      const c = document.createElement('canvas'); c.width = c.height = 512;
+      const g = c.getContext('2d'); g.translate(256, 256); g.globalCompositeOperation = 'lighter';
+      for (let k = 0; k < 14; k++) {
+        const a = k / 14 * Math.PI * 2 + (k % 2) * 0.11, len = (k % 2 ? 150 : 250) * (0.8 + 0.4 * ((k * 37) % 10) / 10);
+        const gr = g.createLinearGradient(0, 0, Math.cos(a) * len, Math.sin(a) * len);
+        gr.addColorStop(0, 'rgba(255,248,232,.5)'); gr.addColorStop(1, 'rgba(255,225,180,0)');
+        g.strokeStyle = gr; g.lineWidth = k % 2 ? 1.2 : 1.8;
+        g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.cos(a) * len, Math.sin(a) * len); g.stroke();
+      }
+      return sprite(new THREE.CanvasTexture(c));
+    })();
+    scene.add(halo, disc, core, rays);
+    // Le soleil est dessiné après l'atmosphère : rien ne passe devant lui
+    [halo, disc, core, rays].forEach(o => { o.renderOrder = 2; });
+
+    // Quelques étoiles, discrètes
+    const sp = new Float32Array(900 * 3);
+    for (let i = 0; i < 900; i++) { const v = new THREE.Vector3(Math.random() * 2 - 1, Math.random() * 1.4 - 0.2, -1).normalize().multiplyScalar(60); sp.set([v.x, v.y, v.z], i * 3); }
+    const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(sp, 3));
+    const stars = new THREE.Points(sg, new THREE.PointsMaterial({ color: 0xffffff, size: 0.09, transparent: true, opacity: 0.4, depthWrite: false }));
+    scene.add(stars);
+
+    // Mise en page : la courbe de la Terre traverse le bas de l'écran ; le texte reste au-dessus
+    const ray = new THREE.Raycaster();
+    let R = 1, W = 1, H = 1;
+    function limbY(xPx) {
+      // Le point le plus haut de la Terre à cette abscisse, en pixels depuis le haut
+      let lo = 0, hi = H;
+      const hit = (yPx) => { ray.setFromCamera({ x: xPx / W * 2 - 1, y: 1 - yPx / H * 2 }, camera); return ray.intersectObject(earth, false).length > 0; };
+      if (!hit(hi - 1)) return null;
+      for (let i = 0; i < 22; i++) { const m = (lo + hi) / 2; if (hit(m)) hi = m; else lo = m; }
+      return hi;
+    }
+    function resize() {
+      W = canvas.clientWidth; H = canvas.clientHeight;
+      renderer.setSize(W, H, false); camera.aspect = W / H; camera.updateProjectionMatrix();
+      const halfH = Math.tan(camera.fov * D / 2) * 6, halfW = halfH * camera.aspect;
+      const narrow = camera.aspect < 1.15;
+      const copy = document.querySelector('.hcopy').getBoundingClientRect(), box = hero.getBoundingClientRect();
+      // Le haut de la Terre passe sous le texte, avec la place des tuiles
+      const tile = tiles[0].offsetWidth;
+      const topPx = Math.min(H * 0.9, Math.max(H * (narrow ? 0.7 : 0.64), copy.bottom - box.top + (narrow ? 40 : 34) + tile * 0.25));
+      // The title block sits centred in the night sky above the planet
+      const hc = document.querySelector('.hcopy'), padNow = parseFloat(getComputedStyle(hc).paddingTop) || 0;
+      const ch = hc.offsetHeight - padNow;
+      hc.style.paddingTop = Math.max(24, (topPx - ch) / 2 - 12) + 'px';
+      const yTop = halfH * (1 - 2 * topPx / H);
+      const a = (narrow ? 1.25 : 0.92) * halfW, m = halfH + yTop;
+      R = (a * a + m * m) / (2 * m);
+      earthGroup.position.set(0, yTop - R, 0); earthGroup.scale.setScalar(R);
+      earthGroup.updateMatrixWorld(true);
+      // Le soleil se lève sur le bord, du côté où il se trouve
+      const dir = new THREE.Vector2(sunDir.x, sunDir.y).normalize();
+      const sun = new THREE.Vector3(dir.x * R * 1.0, yTop - R + dir.y * R * 1.0, -0.3);
+      [disc, core, halo, rays].forEach(o => o.position.copy(sun));
+      atmo.material.uniforms.sunPos.value.copy(sun); atmo.material.uniforms.sunR.value = R;
+      const s = halfH * 2;
+      const f = Math.min(1, Math.max(0.55, camera.aspect / 1.6));
+      disc.scale.set(s * 0.05 * f, s * 0.05 * f, 1); core.scale.set(s * 0.2 * f, s * 0.2 * f, 1); halo.scale.set(s * 0.95 * f, s * 0.95 * f, 1); rays.scale.set(s * 0.42 * f, s * 0.42 * f, 1);
+      // Les tuiles suivent la courbe, posées sur la face de nuit
+      const n = tiles.length, mid = (n - 1) / 2;
+      const gap = Math.min(Math.max(tile * 1.28, W * 0.085), (W * 0.94 - tile) / (n - 1));
+      tiles.forEach((el, i) => {
+        const x = W / 2 + (i - mid) * gap, y = limbY(x);
+        const top = (y === null ? H - tile - 24 : Math.min(H - tile - 16, y + tile * 0.55));
+        el.style.left = (x - tile / 2) + 'px'; el.style.top = top + 'px';
+      });
+    }
+    resize(); addEventListener('resize', resize);
+    if (document.fonts) document.fonts.ready.then(resize);
+    requestAnimationFrame(() => tiles.forEach((el, i) => setTimeout(() => el.classList.add('on'), reduce ? 0 : 900 + i * 120)));
+
+    // Calque des infrastructures : grandes routes aériennes et maritimes entre de vrais ports et aéroports.
+    // Les trajets sont illustratifs (pas de trafic en direct) ; les coordonnées des lieux sont réelles.
+    const routes = (() => {
+      const ll = (la, lo, r = 1) => { const p = (lo + 180) * D, th = (90 - la) * D; return new THREE.Vector3(-Math.cos(p) * Math.sin(th) * r, Math.cos(th) * r, Math.sin(p) * Math.sin(th) * r); };
+      const arc = (a, b, lift, n = 96) => { const p1 = ll(a[0], a[1]), p2 = ll(b[0], b[1]); const om = p1.angleTo(p2); const out = [];
+        for (let i = 0; i <= n; i++) { const t = i / n; const v = p1.clone().multiplyScalar(Math.sin((1 - t) * om)).add(p2.clone().multiplyScalar(Math.sin(t * om))).divideScalar(Math.sin(om));
+          out.push(v.normalize().multiplyScalar(1.002 + lift * Math.sin(t * Math.PI) * om)); } return out; };
+      const AIR = { JFK: [40.64, -73.78], LHR: [51.47, -0.45], CDG: [49.01, 2.55], FRA: [50.03, 8.57], MAD: [40.47, -3.56], IST: [41.26, 28.74], DXB: [25.25, 55.36],
+        DEL: [28.56, 77.1], SIN: [1.36, 103.99], PEK: [40.08, 116.58], HND: [35.55, 139.78], JNB: [-26.14, 28.24], GRU: [-23.43, -46.47], LAX: [33.94, -118.41],
+        ATL: [33.64, -84.43], LIS: [38.77, -9.13], CAI: [30.12, 31.41], AMS: [52.31, 4.76], SYD: [-33.94, 151.18], MIA: [25.79, -80.29] };
+      const FLY = [['JFK', 'LHR'], ['JFK', 'CDG'], ['ATL', 'AMS'], ['MIA', 'MAD'], ['GRU', 'LIS'], ['LHR', 'DXB'], ['CDG', 'DXB'], ['FRA', 'PEK'], ['IST', 'DEL'], ['DXB', 'SIN'],
+        ['CDG', 'JNB'], ['LHR', 'SIN'], ['AMS', 'HND'], ['CAI', 'IST'], ['MAD', 'GRU'], ['JFK', 'LAX'], ['SIN', 'SYD'], ['DXB', 'JNB'], ['LHR', 'LAX'], ['FRA', 'JFK']];
+      const SEA = [[[51.9, 4.1], [50.2, -1.0], [48.5, -5.5], [43.5, -9.8], [36.9, -9.0], [35.95, -5.6], [37.5, 10.5], [33.5, 28.0], [31.3, 32.3], [27.5, 34.0], [12.6, 43.4], [12.0, 52.0], [5.5, 80.5], [5.5, 95.0], [2.5, 101.0], [1.25, 103.8], [10.0, 110.0], [22.2, 114.2], [31.0, 122.5]],
+        [[48.5, -5.5], [46.0, -25.0], [41.0, -55.0], [40.4, -73.8]], [[36.9, -9.0], [28.0, -16.0], [15.0, -19.5], [0.0, -10.0], [-34.5, 18.0], [-35.0, 30.0], [-10.0, 60.0], [5.5, 80.5]],
+        [[40.4, -73.8], [30.0, -75.0], [22.0, -73.0], [18.5, -73.5], [9.3, -79.9]], [[1.25, 103.8], [-10.0, 115.0], [-34.0, 151.3]]];
+      const group = new THREE.Group(); earth.add(group);
+      const paths = [];
+      const airMat = new THREE.LineBasicMaterial({ color: 0x9fd2ff, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
+      const seaMat = new THREE.LineDashedMaterial({ color: 0xffc070, dashSize: 0.006, gapSize: 0.004, transparent: true, opacity: 0, depthWrite: false });
+      FLY.forEach(([a, b]) => { const pts = arc(AIR[a], AIR[b], 0.03); group.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), airMat)); paths.push({ pts, speed: 0.05, n: 2 }); });
+      SEA.forEach(lane => { let pts = []; for (let i = 0; i < lane.length - 1; i++) pts = pts.concat(arc(lane[i], lane[i + 1], 0, 24).slice(i ? 1 : 0));
+        pts = pts.map(p => p.normalize().multiplyScalar(1.0016)); const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), seaMat); line.computeLineDistances(); group.add(line); paths.push({ pts, speed: 0.008, n: 5, sea: true }); });
+      const count = paths.reduce((s, p) => s + p.n, 0), movers = new Float32Array(count * 3), mcol = new Float32Array(count * 3);
+      let c = 0; paths.forEach(p => { for (let k = 0; k < p.n; k++, c++) mcol.set(p.sea ? [1, 0.78, 0.45] : [0.9, 0.96, 1], c * 3); });
+      const moveGeo = new THREE.BufferGeometry(); moveGeo.setAttribute('position', new THREE.BufferAttribute(movers, 3)); moveGeo.setAttribute('color', new THREE.BufferAttribute(mcol, 3));
+      const moveMat = new THREE.PointsMaterial({ size: 4, sizeAttenuation: false, vertexColors: true, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
+      group.add(new THREE.Points(moveGeo, moveMat));
+      group.visible = false;
+      return { k: 0, update(time) {
+        const o = this.k; group.visible = o > 0.01; if (!group.visible) return;
+        airMat.opacity = 0.75 * o; seaMat.opacity = 0.85 * o; moveMat.opacity = o;
+        let i = 0; paths.forEach((p, pi) => { for (let k = 0; k < p.n; k++, i++) { const f = ((time * p.speed + k / p.n + pi * 0.137) % 1) * (p.pts.length - 1);
+          const a = p.pts[Math.floor(f)], b = p.pts[Math.min(p.pts.length - 1, Math.floor(f) + 1)]; const v = a.clone().lerp(b, f % 1); movers.set([v.x, v.y, v.z], i * 3); } });
+        moveGeo.attributes.position.needsUpdate = true; } };
+    })();
+
+    // Points réels posés sur la planète : villes (GeoNames) et aéroports (OurAirports), chargés à la première demande
+    const dots = (url, style) => {
+      const mat = new THREE.ShaderMaterial({
+        uniforms: { k: { value: 0 }, pr: { value: renderer.getPixelRatio() } },
+        vertexShader: `attribute float aSize; attribute vec3 aCol; uniform float pr; varying vec3 vCol; varying float vF;
+          void main(){ vec4 wp = modelMatrix * vec4(position, 1.0); vec3 n = normalize(wp.xyz - (modelMatrix * vec4(0.0, 0.0, 0.0, 1.0)).xyz);
+            vF = smoothstep(0.0, 0.12, dot(n, normalize(cameraPosition - wp.xyz))); vCol = aCol;
+            gl_PointSize = aSize * pr; gl_Position = projectionMatrix * viewMatrix * wp; }`,
+        fragmentShader: `uniform float k; varying vec3 vCol; varying float vF;
+          void main(){ float d = length(gl_PointCoord - 0.5); float a = smoothstep(0.5, 0.1, d) * vF * k; if (a < 0.003) discard; gl_FragColor = vec4(vCol * a, 1.0); }`,
+        transparent: true, depthWrite: false, blending: THREE.AdditiveBlending
+      });
+      const obj = { mat, loaded: false, load() {
+        if (this.loaded) return; this.loaded = true;
+        fetch('assets/' + url).then(r => r.text()).then(txt => {
+          const raw = atob(txt.trim()), buf = new Uint8Array(raw.length).map((_, i) => raw.charCodeAt(i)).buffer;  // base64 text of the binary table
+          const v = new DataView(buf), n = buf.byteLength / 5, pos = new Float32Array(n * 3), size = new Float32Array(n), col = new Float32Array(n * 3);
+          for (let i = 0; i < n; i++) {
+            const la = v.getInt16(i * 5, true) / 32767 * 90, lo = v.getInt16(i * 5 + 2, true) / 32767 * 180, b = v.getUint8(i * 5 + 4);
+            const ph = (lo + 180) * D, th = (90 - la) * D, r = 1.0025;
+            pos.set([-Math.cos(ph) * Math.sin(th) * r, Math.cos(th) * r, Math.sin(ph) * Math.sin(th) * r], i * 3);
+            const st = style(b); size[i] = st[0]; col.set(st[1], i * 3);
+          }
+          const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+          g.setAttribute('aSize', new THREE.BufferAttribute(size, 1)); g.setAttribute('aCol', new THREE.BufferAttribute(col, 3));
+          const pts = new THREE.Points(g, mat); pts.frustumCulled = false; earth.add(pts);
+        }).catch(() => {});
+      } };
+      return obj;
+    };
+    // Lignes réelles posées sur la planète (fleuves, plus tard routes et voies ferrées), chargées à la première demande
+    const polylines = (url, color, r) => {
+      const mat = new THREE.ShaderMaterial({
+        uniforms: { k: { value: 0 }, col: { value: new THREE.Color(...color) } },
+        vertexShader: `varying float vF; void main(){ vec4 wp = modelMatrix * vec4(position, 1.0);
+            vec3 n = normalize(wp.xyz - (modelMatrix * vec4(0.0, 0.0, 0.0, 1.0)).xyz);
+            vF = smoothstep(0.0, 0.15, dot(n, normalize(cameraPosition - wp.xyz))); gl_Position = projectionMatrix * viewMatrix * wp; }`,
+        fragmentShader: `uniform float k; uniform vec3 col; varying float vF; void main(){ float a = vF * k; if (a < 0.003) discard; gl_FragColor = vec4(col * a, 1.0); }`,
+        transparent: true, depthWrite: false, blending: THREE.AdditiveBlending
+      });
+      return { mat, loaded: false, load() {
+        if (this.loaded) return; this.loaded = true;
+        fetch('assets/' + url).then(res => res.text()).then(txt => {
+          const raw = atob(txt.trim()), v = new DataView(new Uint8Array(raw.length).map((_, i) => raw.charCodeAt(i)).buffer);
+          const pts = [], idx = []; let o = 0;
+          while (o < v.byteLength) { const n = v.getUint16(o, true); o += 2; const start = pts.length / 3;
+            for (let i = 0; i < n; i++, o += 4) { const la = v.getInt16(o, true) / 32767 * 90, lo = v.getInt16(o + 2, true) / 32767 * 180;
+              const ph = (lo + 180) * D, th = (90 - la) * D; pts.push(-Math.cos(ph) * Math.sin(th) * r, Math.cos(th) * r, Math.sin(ph) * Math.sin(th) * r);
+              if (i) idx.push(start + i - 1, start + i); } }
+          const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3)); g.setIndex(idx);
+          const ls = new THREE.LineSegments(g, mat); ls.frustumCulled = false; earth.add(ls);
+        }).catch(() => {});
+      } };
+    };
+    // Fleuves et rivières principaux : Natural Earth au 1:50 000 000
+    const riverLines = polylines('rivers.b64.txt', [0.55, 0.82, 1.0], 1.0012);
+
+    // Villes de plus de 15 000 habitants : la taille et l'éclat suivent la population (log10 de 4 à 8)
+    const cityDots = dots('cities.b64.txt', b => { const p = b / 255; const w = 0.35 + 0.65 * p;
+      return [1.9 + 5.5 * Math.pow(p, 1.3), [w * 1.4, w * 1.4 * (0.82 + 0.14 * p), w * 1.4 * (0.6 + 0.32 * p)]]; });
+    // Aéroports avec vols réguliers : les grands en blanc bleuté, les moyens plus discrets
+    const airDots = dots('airports.b64.txt', b => b ? [4.6, [1.0, 1.12, 1.25]] : [2.4, [0.45, 0.6, 0.85]]);
+
+    // Toucher une tuile montre son calque sur la planète
+    const LAYERS = { relief: 0, water: 1, buildings: 2, weather: 3 };
+    const target = [0, 0, 0, 0, 0, 0];
+    let active = null;
+    tiles.forEach(el => el.addEventListener('click', () => {
+      const name = el.dataset.layer;
+      active = active === name ? null : name;
+      tiles.forEach(t => t.setAttribute('aria-pressed', String(t.dataset.layer === active)));
+      target.fill(0);
+      if (active in LAYERS) target[LAYERS[active]] = 1;
+      // La carte détaillée du relief n'est chargée que la première fois qu'on la demande
+      if (active === 'buildings') cityDots.load();
+      if (active === 'water') riverLines.load();
+      if (active === 'infrastructure') airDots.load();
+      if ((active === 'relief' || active === 'vegetation') && !U.reliefMap.value) U.reliefMap.value = loader.load('assets/earth-relief' + sz + '.jpg', t => { t.anisotropy = aniso; U.hasRelief.value = 1; });
+      if (active === 'infrastructure') target[4] = 1;
+      if (active === 'vegetation') target[5] = 1;
+      if (active === 'sky' && !reduce) U.rise.value = 0;
+    }));
+
+    let visible = true;
+    const watcher = new IntersectionObserver(es => { visible = es[0].isIntersecting; });
+    watcher.observe(canvas);
+    const clock = new THREE.Clock();
+    function frame() {
+      const dt = Math.min(clock.getDelta(), 0.05);
+      if (visible) {
+        const t = clock.elapsedTime;
+        if (!reduce) {
+          earth.rotation.y += dt * 0.006;
+          clouds.rotation.y += dt * 0.0015;
+          U.rise.value = Math.min(1, U.rise.value + dt / 3.2);
+        }
+        const k = reduce ? 1 : Math.min(1, dt * 3);
+        const L = U.layer.value;
+        L.set(L.x + (target[0] - L.x) * k, L.y + (target[1] - L.y) * k, L.z + (target[2] - L.z) * k, L.w + (target[3] - L.w) * k);
+        routes.k += (target[4] - routes.k) * k; routes.update(t);
+        U.veg.value += (target[5] - U.veg.value) * k;
+        cityDots.mat.uniforms.k.value = L.z; airDots.mat.uniforms.k.value = routes.k; riverLines.mat.uniforms.k.value = L.y;
+        const e = 1 - Math.pow(1 - U.rise.value, 3);
+        core.material.opacity = e * (0.94 + 0.06 * Math.sin(t * 0.9)); disc.material.opacity = e;
+        rays.material.opacity = e * 0.75; rays.material.rotation = t * 0.01;
+        U.time.value = t;
+        halo.material.opacity = e * 0.9;
+        stars.material.opacity = 0.4 - 0.15 * e;
+        earth.updateMatrixWorld(); U.pole.value.set(0, 1, 0).transformDirection(earth.matrixWorld);
+        renderer.render(scene, camera);
+      }
+      requestAnimationFrame(frame);
+    }
+    frame();
+  }
+}
+</script>
+<script>
+(() => { const a = document.getElementById('mail'); if (!a) return;
+  const addr = ['hello', 'earthbuilders.earth'].join('@');
+  a.href = 'mailto:' + addr; a.textContent = addr; })();
+</script>
+</body>
+</html>
